@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Погода</title>
+    <meta name="description" content="Прогноз погоды для текущего места и выбранных городов">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <div class="page">
+      <header class="top">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <p class="brand-kicker">прогноз</p>
+            <h1>Погода</h1>
+          </div>
+        </div>
+        <button class="refresh" id="refresh" type="button">Обновить</button>
+      </header>
+
+      <nav class="places" id="places" aria-label="Сохранённые места"></nav>
+
+      <main>
+        <section class="status-panel" id="status-panel">
+          <p id="status" class="status" aria-live="polite">Загрузка…</p>
+        </section>
+
+        <section class="forecast" id="forecast" hidden>
+          <article class="today">
+            <div class="today-copy">
+              <p class="eyebrow" id="today-date"></p>
+              <h2 id="place-label">Текущее местоположение</h2>
+              <p class="place-meta" id="place-meta"></p>
+              <p class="temp" id="temp">—</p>
+              <p class="condition" id="condition"></p>
+            </div>
+            <div class="today-icon" id="today-icon" aria-hidden="true"></div>
+            <dl class="stats">
+              <div>
+                <dt>Ощущается</dt>
+                <dd id="feels">—</dd>
+              </div>
+              <div>
+                <dt>Влажность</dt>
+                <dd id="humidity">—</dd>
+              </div>
+              <div>
+                <dt>Ветер</dt>
+                <dd id="wind">—</dd>
+              </div>
+            </dl>
+          </article>
+
+          <section class="daily" aria-label="Прогноз по дням">
+            <div class="daily-head">
+              <h2>Ближайшие дни</h2>
+              <p>сегодня и следующие дни</p>
+            </div>
+            <div class="days" id="days"></div>
+          </section>
+        </section>
+      </main>
+
+      <button class="add-city" id="open-add" type="button">Добавить город</button>
+
+      <footer class="foot">
+        <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Данные Open-Meteo</a>
+      </footer>
+    </div>
+
+    <dialog id="city-dialog" aria-labelledby="dialog-title">
+      <form id="city-form" autocomplete="off">
+        <h2 id="dialog-title">Добавить город</h2>
+        <p id="dialog-text" class="dialog-text">
+          Начните вводить название и выберите город из списка.
+        </p>
+        <label for="city-input">Город</label>
+        <div class="field">
+          <input
+            id="city-input"
+            name="city"
+            type="text"
+            role="combobox"
+            aria-expanded="false"
+            aria-controls="suggestions"
+            aria-autocomplete="list"
+            placeholder="Например, Казань"
+          >
+          <ul id="suggestions" class="suggestions" role="listbox" hidden></ul>
+        </div>
+        <p id="city-error" class="field-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button class="ghost" id="cancel-city" type="button">Отмена</button>
+          <button class="primary" type="submit">Добавить</button>
+        </div>
+      </form>
+    </dialog>
+
+    <noscript>
+      <p class="status status-error">Для прогноза нужно включить JavaScript.</p>
+    </noscript>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
