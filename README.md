@@ -6,9 +6,8 @@
 
 - ФИО: Умирбаева Диана Асланбековна
 - Группа: К3362
-- Репозиторий:
-- Деплой:
-- Видео:
+- Деплой: https://dianuussss.github.io/weather/
+- Видео: https://drive.google.com/file/d/1ajtH1oCHeNZA0jxQpYI40py5LBqTHC58/view?usp=sharing
 
 ## Что умеет приложение
 
